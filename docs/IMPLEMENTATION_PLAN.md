@@ -57,3 +57,12 @@
   - Built DPDP consent ledger, data export, and account deletion/anonymization (`src/lib/privacy/dpdp.ts`), worker notification service stub (`src/lib/notifications/service.ts`), PII redacting logger + analytics funnel (`src/lib/observability/logger.ts`), and AI daily cost quotas (`src/lib/ai/quotas.ts`).
   - Verified: `npm test` (18/18 passing across Phases 1–4).
 - **Incomplete / Upcoming:** Next.js API routes, i18n dictionaries, capability detector, 3D/motion modules, and Worker/Hirer/Admin UI shell (Phase 5).
+
+### Phase 5 Report — API Routes, i18n, Design System, Navigation & UI Shell
+- **Completed & Verified:**
+  - Built 18 Next.js App Router API routes covering Auth/OTP/Session, Taxonomy, Worker voice-extract/profile/availability/jobs/interest, Helper draft+OTP confirmation, Hirer jobs/shortlist/unlock/problem/credits/saved/engagement, DPDP privacy, Public Karmey Card (`/api/card/[slug]`), and RBAC-gated Admin (`/api/admin/*`).
+  - Implemented pluggable `hi` / `mr` / `en` dictionaries (`src/lib/i18n/`) with 1-tap switcher everywhere and persistent `SpeakButton` on Worker screens.
+  - Implemented device capability detector (`Full` / `Lite` / `Static`) + manual Lite mode toggle, controlled motion tokens (`src/lib/motion/tokens.ts`), and lazy-loaded Three.js Hero & 3D Padlock unlock scenes with SVG/CSS fallbacks.
+  - Built all Worker (`/worker`, `/worker/onboarding`, `/worker/profile`, `/worker/help`), Hirer (`/hirer`, `/hirer/post-job`, `/hirer/jobs`, `/hirer/credits`), Public (`/`, `/login`, `/card/[slug]`), and Admin (`/admin`) screens following `docs/NAVIGATION_MAP.md`.
+  - Verified: `npm run typecheck` (0 errors), `npm test` (20/20 passing), `npm run build` (36 routes built, exit 0).
+- **Incomplete / Upcoming:** Playwright browser E2E verification, mobile/desktop screenshots, bundle size measurement, and `docs/TESTING_REPORT.md` (Phase 6). Custom UI templates from the user will be integrated later when provided.

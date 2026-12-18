@@ -1,0 +1,59 @@
+:root {
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EEF2F7;
+  --bg-navy: #0F172A;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --accent-spark: #F59E0B;
+  --accent-spark-hover: #D97706;
+  --accent-spark-ink: #0F172A;
+  --status-success: #0D9488;
+  --status-error: #DC2626;
+  --status-warn: #EA580C;
+  --border-subtle: #E2E8F0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: #09111E;
+    --bg-surface: #101B2D;
+    --bg-subtle: #17253B;
+    --bg-navy: #070D17;
+    --text-primary: #F8FAFC;
+    --text-secondary: #CBD5E1;
+    --accent-spark: #FBBF24;
+    --accent-spark-hover: #F59E0B;
+    --accent-spark-ink: #09111E;
+    --status-success: #14B8A6;
+    --status-error: #EF4444;
+    --status-warn: #FB923C;
+    --border-subtle: #1E293B;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.karmey-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-subtle) 25%,
+    var(--border-subtle) 50%,
+    var(--bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .karmey-skeleton {
+    animation: none;
+  }
+}
