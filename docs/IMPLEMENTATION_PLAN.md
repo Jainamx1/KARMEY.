@@ -38,3 +38,13 @@
   - Built configurable availability staleness & schedule evaluator (`src/lib/domain/availability.ts`) and concurrency-locked repository store (`src/lib/db/store.ts`, `src/lib/db/supabase-client.ts`).
   - Verified: `npm test` (8/8 passing across Phase 1 & Phase 2).
 - **Incomplete / Upcoming:** Live Supabase connection not exercised (local memory adapter verified); Speech/AI extraction & matching engine in Phase 3.
+
+### Phase 3 Report — Speech, AI Extraction & Deterministic Matching
+- **Completed & Verified:**
+  - Implemented pluggable STT providers (`src/lib/speech/providers.ts`) supporting Mock (CI), Google, and Bhashini interfaces without persisting raw audio.
+  - Implemented Hinglish/Hindi/Marathi/Devanagari/Roman number & currency normalizer (`src/lib/ai/normalizer.ts`) with clause-safe context classification.
+  - Implemented taxonomy-bound AI extractor (`src/lib/ai/extractor.ts`) returning `{ value, confidence, sourceSpan }` per field, strict `zod` bounds, prompt-injection stripping, out-of-taxonomy `needsReviewSkills` routing, Gemini Flash-Lite live adapter + deterministic mock, and hirer job requirement extractor with clarifying questions.
+  - Created 32-transcript evaluation suite (`tests/fixtures/voice_transcripts/eval-set.json`) and verified 100% field accuracy on the fixture set.
+  - Built deterministic rule-based matching engine (`src/lib/matching/engine.ts`) with hard filters, 30/25/20/15/10 weighted scoring, stale availability ranking penalty + accurate labeling, express-interest boost, multilingual plain-language explanations, and cold-start widen-radius suggestions.
+  - Verified: `npm test` (12/12 passing).
+- **Incomplete / Upcoming:** Live Gemini/Google/Bhashini keys not configured in CI (mocked deterministically); Auth, OTP, payments, unlock concurrency, reversals, and DPDP endpoints in Phase 4.

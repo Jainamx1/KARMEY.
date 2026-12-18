@@ -141,15 +141,19 @@ export function resolveLocalityFromText(rawText: string): LocalityResolution {
   }
 
   // Fuzzy fallback for minor Latin typos (e.g., "andhrei", "jogeshvari", "borivli")
-  const tokens = normalized.split(' ').filter((t) => t.length >= 5);
+  const STOPWORDS = new Set(['karta', 'karto', 'rehta', 'rahta', 'rahato', 'kaam', 'kam', 'chahiye', 'available', 'madhe', 'electrician', 'plumber', 'mistri', 'experience', 'anubhav']);
+  const tokens = normalized
+    .split(' ')
+    .filter((t) => /^[a-z]+$/.test(t) && t.length >= 6 && !STOPWORDS.has(t));
   let bestFuzzy: { id: string; alias: string; dist: number } | null = null;
   for (const token of tokens) {
     for (const loc of MUMBAI_LOCALITIES) {
       for (const rawAlias of [loc.parentArea, loc.nameEn, ...loc.aliases]) {
         const alias = normalizePlaceToken(rawAlias);
-        if (alias.length < 5 || alias.includes(' ')) continue;
+        if (!/^[a-z]+$/.test(alias) || alias.length < 6) continue;
+        const maxDist = alias.length >= 8 ? 2 : 1;
         const dist = levenshtein(token, alias);
-        if (dist <= 2 && (!bestFuzzy || dist < bestFuzzy.dist)) {
+        if (dist <= maxDist && (!bestFuzzy || dist < bestFuzzy.dist)) {
           bestFuzzy = { id: loc.id, alias: rawAlias, dist };
         }
       }
