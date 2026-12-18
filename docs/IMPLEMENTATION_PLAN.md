@@ -1,0 +1,31 @@
+# KARMEY — Implementation Plan & Phase Reports
+
+**Branch:** `feat/karmey-mvp`  
+**Strategy:** Modular, test-driven vertical slices across 6 phases, with clean UI tokens/components ready for custom UI templates.
+
+## Phases
+1. **Phase 1 — Foundation & Project Scaffold**
+   - `docs/REPOSITORY_AUDIT.md`, `docs/DEPENDENCY_DECISIONS.md`, Next.js App Router + TypeScript + Tailwind CSS, Vitest & Playwright setup, core runtime config & env validation.
+2. **Phase 2 — Database Schema, Location Model & Core Domain**
+   - Supabase PostgreSQL + PostGIS schema (`supabase/migrations/`), RLS policies, canonical Mumbai `localities` table (EN/HI/MR + aliases), `trades` & `skills` taxonomy, PostGIS/Haversine distance module, availability staleness logic, and typed in-memory/Supabase repository adapter.
+3. **Phase 3 — Speech, AI Extraction & Deterministic Matching**
+   - Pluggable STT interface (Google/Bhashini + Mock), Gemini Flash-Lite taxonomy-bound extraction (with confidence, `source_span`, prompt-injection defense, Hinglish/Devanagari/Roman number & currency normalizer), 30-transcript fixture suite (`tests/fixtures/voice_transcripts/`), deterministic hard-filter + 30/25/20/15/10 matching engine with plain-language explanations and cold-start handling.
+4. **Phase 4 — Auth, OTP, Payments, Contact Unlocks, Reversals & Safety**
+   - India DLT documentation & OTP rate-limited flow (voice OTP fallback, shared-device switch, Helper Mode requiring worker OTP confirmation), UPI-first payment & credit wallet, atomic concurrency-safe contact unlock, 24h "Problem with this contact" automatic/admin reversals, DPDP consent/export/delete, observability, cost quotas, notification service stub.
+5. **Phase 5 — i18n, Design System, Navigation & UI Shell**
+   - Pluggable i18n (`hi`, `mr`, `en`), `docs/DESIGN_SYSTEM.md`, `docs/NAVIGATION_MAP.md`, capability detector (`Full`/`Lite`/`Static`), reusable component library (incl. lazy-loaded 3D hero & 3D padlock unlock + SVG/CSS fallbacks), Worker zero-literacy voice-first routes, Hirer 5-step job wizard + shortlist + unlock sheet + credits, Shareable Karmey Card (with QR, no phone), Admin `/admin` dashboard.
+6. **Phase 6 — Verification, Browser E2E, Screenshots & Final Audit**
+   - Full Vitest suite + AI evaluation report (`docs/TESTING_REPORT.md`), Playwright mobile (`360x640`, `390x844`) & desktop E2E + screenshots (`docs/screenshots/`), `docs/USABILITY_CHECKLIST.md`, `docs/COPY_REVIEW.md`, production build check.
+
+---
+
+## Phase Reports
+
+### Phase 1 Report — Foundation & Project Scaffold
+- **Completed & Verified:**
+  - Audited environment (`docs/REPOSITORY_AUDIT.md`) and recorded dependency decisions (`docs/DEPENDENCY_DECISIONS.md`), DLT/India OTP/payment notes (`docs/INDIA_OTP_DLT.md`), design system (`docs/DESIGN_SYSTEM.md`), and copy review log (`docs/COPY_REVIEW.md`).
+  - Scaffolded Next.js `16.5.3` + React `19.3.1` + TypeScript + Tailwind CSS v4 on branch `feat/karmey-mvp`.
+  - Configured `@next/swc-wasm-nodejs` via `scripts/run-next.mjs` and verified `next build --webpack` succeeds cleanly under Windows Application Control.
+  - Added typed environment configuration (`src/lib/env.ts`) and Node 24 native TS test runner (`scripts/ts-alias-loader.mjs`).
+  - Verified: `npm test` (2/2 passing), `npm run typecheck` (0 errors), `npx next build --webpack` (exit 0).
+- **Incomplete / Upcoming:** Database schema, Mumbai localities, AI/matching modules, APIs, and UI routes (Phases 2–6).
