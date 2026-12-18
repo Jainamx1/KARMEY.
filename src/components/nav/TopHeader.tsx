@@ -13,15 +13,15 @@ export function TopHeader({ rightSlot }: { rightSlot?: React.ReactNode }) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 font-extrabold tracking-tight text-xl">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--bg-navy)] text-[var(--accent-spark)]">
-            <Zap className="w-5 h-5" />
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 sm:px-4 py-2.5">
+        <Link href="/" className="flex items-center gap-1.5 font-extrabold tracking-tight text-lg sm:text-xl shrink-0">
+          <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-[var(--bg-navy)] text-[var(--accent-spark)]">
+            <Zap className="w-4 h-4 sm:w-5 sm:h-5" />
           </span>
           <span>KARMEY</span>
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {rightSlot}
           <button
             type="button"

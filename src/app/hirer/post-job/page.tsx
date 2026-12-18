@@ -28,12 +28,14 @@ export default function PostJobPage() {
   const [preferredDate, setPreferredDate] = useState('2026-12-19');
 
   React.useEffect(() => {
-    const now = Date.now();
-    const td = new Date(now).toISOString().slice(0, 10);
-    const tm = new Date(now + 86_400_000).toISOString().slice(0, 10);
-    setToday(td);
-    setTomorrow(tm);
-    setPreferredDate(tm);
+    queueMicrotask(() => {
+      const now = Date.now();
+      const td = new Date(now).toISOString().slice(0, 10);
+      const tm = new Date(now + 86_400_000).toISOString().slice(0, 10);
+      setToday(td);
+      setTomorrow(tm);
+      setPreferredDate(tm);
+    });
   }, []);
   const [preferredWindow, setPreferredWindow] = useState<TimeWindow>('morning');
   const [title, setTitle] = useState('');
@@ -115,10 +117,10 @@ export default function PostJobPage() {
   const tradeSkills = SKILLS.filter((s) => s.tradeId === tradeId);
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] pb-24">
+    <div className="h-dvh flex flex-col overflow-hidden bg-[var(--bg-canvas)]">
       <TopHeader />
 
-      <main className="mx-auto max-w-xl px-4 py-6 space-y-5">
+      <main className="flex-1 overflow-y-auto w-full mx-auto max-w-xl px-4 py-6 pb-12 space-y-5">
         <StepProgress currentStep={step} totalSteps={4} />
 
         {error && (

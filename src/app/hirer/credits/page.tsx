@@ -31,7 +31,20 @@ export default function HirerCreditsPage() {
   };
 
   useEffect(() => {
-    loadCredits();
+    let active = true;
+    fetch('/api/hirer/credits')
+      .then((r) => r.json())
+      .then((json) => {
+        if (active && json.ok) {
+          setBalance(json.balanceCredits ?? 0);
+          setPacks(json.packs ?? []);
+          setTransactions(json.transactions ?? []);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, []);
 
   const startUpiOrder = async (packId: string) => {
@@ -88,10 +101,10 @@ export default function HirerCreditsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] pb-24">
+    <div className="h-dvh flex flex-col overflow-hidden bg-[var(--bg-canvas)]">
       <TopHeader />
 
-      <main className="mx-auto max-w-2xl px-4 py-6 space-y-6">
+      <main className="flex-1 overflow-y-auto w-full mx-auto max-w-2xl px-4 py-6 pb-12 space-y-6">
         {/* Balance Card */}
         <section className="rounded-3xl bg-[var(--bg-navy)] text-white p-6 flex items-center justify-between shadow-md">
           <div>

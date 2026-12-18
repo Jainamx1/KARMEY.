@@ -22,14 +22,16 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>('hi');
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
-      if (saved && (saved === 'hi' || saved === 'mr' || saved === 'en')) {
-        setLocaleState(saved);
+    queueMicrotask(() => {
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
+        if (saved && (saved === 'hi' || saved === 'mr' || saved === 'en')) {
+          setLocaleState(saved);
+        }
+      } catch {
+        // Ignore storage errors in restricted contexts
       }
-    } catch {
-      // Ignore storage errors in restricted contexts
-    }
+    });
   }, []);
 
   const setLocale = (loc: Locale) => {

@@ -95,17 +95,16 @@ export default function WorkerHomePage() {
   const available = Boolean(worker?.availability.availableToday);
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] pb-28">
-      <TopHeader
-        rightSlot={
+    <div className="h-dvh flex flex-col overflow-hidden bg-[var(--bg-canvas)]">
+      <TopHeader />
+
+      <main className="flex-1 overflow-y-auto w-full mx-auto max-w-lg px-4 py-5 pb-24 space-y-5">
+        <div className="flex justify-end">
           <SpeakButton
             compact
             textToSpeak={`${t.worker.availableToday} ${available ? t.worker.availableYes : t.worker.availableNo}. ${t.worker.jobsNearYou}: ${jobs.length}`}
           />
-        }
-      />
-
-      <main className="mx-auto max-w-lg px-4 py-5 space-y-5">
+        </div>
         {/* 1-tap Available Today Card */}
         <section className="rounded-3xl bg-[var(--bg-navy)] text-white p-5 space-y-4 shadow-md">
           <div className="flex items-center justify-between gap-2">

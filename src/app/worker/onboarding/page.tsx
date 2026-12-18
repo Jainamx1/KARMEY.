@@ -78,14 +78,16 @@ export default function WorkerOnboardingPage() {
   const [editingField, setEditingField] = useState<'trade' | 'experience' | 'wage' | 'locality' | null>(null);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(DRAFT_KEY);
-      if (raw) {
-        setDraft((prev) => ({ ...prev, ...JSON.parse(raw) }));
+    queueMicrotask(() => {
+      try {
+        const raw = window.localStorage.getItem(DRAFT_KEY);
+        if (raw) {
+          setDraft((prev) => ({ ...prev, ...JSON.parse(raw) }));
+        }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
-    }
+    });
   }, []);
 
   const updateDraft = (patch: Partial<DraftState>) => {
@@ -224,10 +226,13 @@ export default function WorkerOnboardingPage() {
   const spokenSummary = `${tradeLabel}, ${draft.experienceYears} years, ₹${draft.wageMin}, ${localityLabel}`;
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] pb-28">
-      <TopHeader rightSlot={<SpeakButton compact textToSpeak={spokenSummary} />} />
+    <div className="h-dvh flex flex-col overflow-hidden bg-[var(--bg-canvas)]">
+      <TopHeader />
 
-      <main className="mx-auto max-w-lg px-4 py-5 space-y-5">
+      <main className="flex-1 overflow-y-auto w-full mx-auto max-w-lg px-4 py-5 pb-12 space-y-5">
+        <div className="flex justify-end">
+          <SpeakButton compact textToSpeak={spokenSummary} />
+        </div>
         <StepProgress currentStep={draft.step} totalSteps={5} />
 
         {error && (

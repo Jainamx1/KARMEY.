@@ -14,4 +14,9 @@ body {
   font-family: var(--font-sans);
   line-height: 1.5;
   -webkit-tap-highlight-color: transparent;
+  scroll-padding-bottom: 10rem;
+}
+
+button, a, input, select, textarea {
+  scroll-margin-bottom: 10rem;
 }

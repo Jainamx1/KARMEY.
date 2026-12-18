@@ -127,7 +127,7 @@ function HirerJobsInner() {
   };
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-6 space-y-6">
+    <main className="flex-1 overflow-y-auto w-full mx-auto max-w-4xl px-4 py-6 pb-12 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
           <h1 className="text-2xl font-extrabold">{t.hirer.shortlistTitle}</h1>
@@ -326,9 +326,9 @@ function HirerJobsInner() {
 
 export default function HirerJobsPage() {
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] pb-24">
+    <div className="h-dvh flex flex-col overflow-hidden bg-[var(--bg-canvas)]">
       <TopHeader />
-      <Suspense fallback={<div className="p-8 text-center">Loading shortlist...</div>}>
+      <Suspense fallback={<div className="flex-1 p-8 text-center">Loading shortlist...</div>}>
         <HirerJobsInner />
       </Suspense>
       <HirerNav />

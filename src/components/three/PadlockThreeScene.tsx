@@ -6,7 +6,10 @@ import * as THREE from 'three';
 export default function PadlockThreeScene({ unlocked }: { unlocked: boolean }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const unlockedRef = useRef(unlocked);
-  unlockedRef.current = unlocked;
+
+  useEffect(() => {
+    unlockedRef.current = unlocked;
+  }, [unlocked]);
 
   useEffect(() => {
     const container = containerRef.current;

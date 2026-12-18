@@ -71,7 +71,24 @@ export default function AdminDashboardPage() {
   };
 
   useEffect(() => {
-    load();
+    let active = true;
+    fetch('/api/admin/overview')
+      .then(async (res) => {
+        if (!active) return;
+        if (res.status === 403 || res.status === 401) {
+          setForbidden(true);
+          return;
+        }
+        const json = await res.json();
+        if (active && json.ok) {
+          setForbidden(false);
+          setData(json);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, []);
 
   const runAction = async (payload: Record<string, unknown>) => {

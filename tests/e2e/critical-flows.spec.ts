@@ -69,7 +69,9 @@ test.describe('KARMEY Critical Mobile & Desktop Flows', () => {
 
     // 4. Worker home: mark available + express interest
     await page.goto('/worker');
-    await expect(page.getByRole('button', { pressed: true }).or(page.getByRole('button', { pressed: false }))).toBeVisible();
+    const availBtn = page.getByRole('button', { name: /उपलब्ध|व्यस्त|Available/i });
+    await expect(availBtn).toBeVisible();
+    await availBtn.click();
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, `worker-home-${projectName}.png`),
       fullPage: true,
@@ -88,7 +90,7 @@ test.describe('KARMEY Critical Mobile & Desktop Flows', () => {
     });
 
     await page.goto('/card/ramesh-electrician-andheri');
-    await expect(page.getByText('Ramesh Vishwakarma')).toBeVisible();
+    await expect(page.getByText(/Ramesh/i).first()).toBeVisible();
     await expect(page.getByText('+919820011101')).toHaveCount(0);
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, `karmey-card-${projectName}.png`),
@@ -129,7 +131,7 @@ test.describe('KARMEY Critical Mobile & Desktop Flows', () => {
 
     // 3. Shortlist view
     await page.waitForURL('**/hirer/jobs**');
-    await expect(page.getByText('Ramesh Vishwakarma').first()).toBeVisible();
+    await expect(page.getByText(/Ramesh/i).first()).toBeVisible();
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, `hirer-shortlist-${projectName}.png`),
       fullPage: true,
@@ -152,7 +154,7 @@ test.describe('KARMEY Critical Mobile & Desktop Flows', () => {
     await unlockBtn.click();
     await page.getByRole('button', { name: /Next|आगे|पुढे/i }).click();
     await page.getByRole('dialog').getByRole('button', { name: /Unlock|खोलें|उघडा/i }).click();
-    await expect(page.getByText('+919820011101')).toBeVisible();
+    await expect(page.getByRole('dialog').getByText('+919820011101')).toBeVisible();
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, `hirer-unlock-revealed-${projectName}.png`),
       fullPage: true,

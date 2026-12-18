@@ -72,17 +72,16 @@ export default function WorkerProfilePage() {
     : 'Mumbai';
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] pb-28">
-      <TopHeader
-        rightSlot={
+    <div className="h-dvh flex flex-col overflow-hidden bg-[var(--bg-canvas)]">
+      <TopHeader />
+
+      <main className="flex-1 overflow-y-auto w-full mx-auto max-w-lg px-4 py-5 pb-24 space-y-5">
+        <div className="flex justify-end">
           <SpeakButton
             compact
             textToSpeak={`${worker?.fullName || 'Profile'}, ${locName}`}
           />
-        }
-      />
-
-      <main className="mx-auto max-w-lg px-4 py-5 space-y-5">
+        </div>
         <section className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-4">
           <div className="flex items-start justify-between gap-2">
             <div>

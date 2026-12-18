@@ -74,17 +74,16 @@ export default function WorkerHelpPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] pb-28">
-      <TopHeader
-        rightSlot={
+    <div className="h-dvh flex flex-col overflow-hidden bg-[var(--bg-canvas)]">
+      <TopHeader />
+
+      <main className="flex-1 overflow-y-auto w-full mx-auto max-w-lg px-4 py-5 pb-24 space-y-5">
+        <div className="flex justify-end">
           <SpeakButton
             compact
             textToSpeak={`${t.worker.navHelp}. ${t.common.talkToSupport}.`}
           />
-        }
-      />
-
-      <main className="mx-auto max-w-lg px-4 py-5 space-y-5">
+        </div>
         <section className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-4">
           <div className="flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-[var(--accent-spark)]">

@@ -66,3 +66,11 @@
   - Built all Worker (`/worker`, `/worker/onboarding`, `/worker/profile`, `/worker/help`), Hirer (`/hirer`, `/hirer/post-job`, `/hirer/jobs`, `/hirer/credits`), Public (`/`, `/login`, `/card/[slug]`), and Admin (`/admin`) screens following `docs/NAVIGATION_MAP.md`.
   - Verified: `npm run typecheck` (0 errors), `npm test` (20/20 passing), `npm run build` (36 routes built, exit 0).
 - **Incomplete / Upcoming:** Playwright browser E2E verification, mobile/desktop screenshots, bundle size measurement, and `docs/TESTING_REPORT.md` (Phase 6). Custom UI templates from the user will be integrated later when provided.
+
+### Phase 6 Report — Verification, Browser E2E, Screenshots & Final Audit
+- **Completed & Verified:**
+  - Refined mobile layout (`h-dvh flex-col` scroll container + `SpeakButton` placement) after Playwright `360x640` catch so fixed/sticky bars never block CTAs or clip headers.
+  - Verified `npx eslint` (0 errors, 1 warning), `npm run typecheck` (0 errors), `npm test` (20/20 passing), `npm run build` (36 routes, exit 0), and `npm run test:e2e` (6/6 passing across `360x640`, `390x844`, `1280x800`).
+  - Captured 35 screenshots in `docs/screenshots/` and measured gzipped shared root JS (`170.4 KB`) and lazy Three.js (`134.4 KB`).
+  - Published `docs/TESTING_REPORT.md` and `docs/USABILITY_CHECKLIST.md`.
+- **Incomplete / Pending:** Live Supabase/Gemini/STT/DLT/UPI credentials, Lighthouse run, native-speaker copy review, CA/legal sign-off, and incoming UI templates from the user.

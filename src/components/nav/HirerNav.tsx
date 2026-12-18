@@ -13,7 +13,7 @@ export function HirerNav() {
   return (
     <nav
       aria-label="Hirer navigation"
-      className="fixed bottom-0 inset-x-0 z-30 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+      className="shrink-0 z-30 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]"
     >
       {/* Exact 4-item Hirer Bottom Bar with center Post a Job */}
       <div className="mx-auto grid max-w-xl grid-cols-4 items-center">

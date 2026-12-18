@@ -38,33 +38,35 @@ export function CapabilityProvider({ children }: { children: React.ReactNode }) 
   const [webglSupported, setWebglSupported] = useState(false);
 
   useEffect(() => {
-    let savedLite = false;
-    try {
-      savedLite = window.localStorage.getItem(LITE_STORAGE_KEY) === '1';
-      setManualState(savedLite);
-    } catch {
-      // ignore
-    }
+    queueMicrotask(() => {
+      let savedLite = false;
+      try {
+        savedLite = window.localStorage.getItem(LITE_STORAGE_KEY) === '1';
+        setManualState(savedLite);
+      } catch {
+        // ignore
+      }
 
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    const nav = navigator as Navigator & {
-      deviceMemory?: number;
-      connection?: { saveData?: boolean };
-    };
-    const saveData = Boolean(nav.connection?.saveData);
-    const webgl = detectWebGL();
-    setWebglSupported(webgl);
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+      const nav = navigator as Navigator & {
+        deviceMemory?: number;
+        connection?: { saveData?: boolean };
+      };
+      const saveData = Boolean(nav.connection?.saveData);
+      const webgl = detectWebGL();
+      setWebglSupported(webgl);
 
-    setMode(
-      computeCapabilityMode({
-        prefersReducedMotion: reduced,
-        manualLiteOverride: savedLite,
-        saveData,
-        deviceMemory: nav.deviceMemory,
-        hardwareConcurrency: navigator.hardwareConcurrency,
-        webglSupported: webgl,
-      })
-    );
+      setMode(
+        computeCapabilityMode({
+          prefersReducedMotion: reduced,
+          manualLiteOverride: savedLite,
+          saveData,
+          deviceMemory: nav.deviceMemory,
+          hardwareConcurrency: navigator.hardwareConcurrency,
+          webglSupported: webgl,
+        })
+      );
+    });
   }, []);
 
   const setManualLiteOverride = (v: boolean) => {

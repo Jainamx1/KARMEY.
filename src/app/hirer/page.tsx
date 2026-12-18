@@ -39,7 +39,7 @@ export default function HirerHomePage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] pb-24">
+    <div className="h-dvh flex flex-col overflow-hidden bg-[var(--bg-canvas)]">
       <TopHeader
         rightSlot={
           <Link
@@ -52,7 +52,7 @@ export default function HirerHomePage() {
         }
       />
 
-      <main className="mx-auto max-w-3xl px-4 py-6 space-y-6">
+      <main className="flex-1 overflow-y-auto w-full mx-auto max-w-3xl px-4 py-6 pb-12 space-y-6">
         {/* Hero Card */}
         <section className="rounded-3xl bg-[var(--bg-navy)] text-white p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
           <div className="space-y-1">
