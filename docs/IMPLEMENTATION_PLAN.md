@@ -48,3 +48,12 @@
   - Built deterministic rule-based matching engine (`src/lib/matching/engine.ts`) with hard filters, 30/25/20/15/10 weighted scoring, stale availability ranking penalty + accurate labeling, express-interest boost, multilingual plain-language explanations, and cold-start widen-radius suggestions.
   - Verified: `npm test` (12/12 passing).
 - **Incomplete / Upcoming:** Live Gemini/Google/Bhashini keys not configured in CI (mocked deterministically); Auth, OTP, payments, unlock concurrency, reversals, and DPDP endpoints in Phase 4.
+
+### Phase 4 Report — Auth, OTP, Payments, Unlocks, Reversals & Safety
+- **Completed & Verified:**
+  - Built India phone normalizer, sliding-window per-phone & per-IP OTP rate limiter, SMS/Voice OTP fallback, HMAC session tokens, shared-device profile lookup, and Helper Mode requiring worker OTP confirmation before profile activation (`src/lib/auth/otp.ts`, `src/lib/auth/session.ts`).
+  - Built UPI-first payment order generator, server-side signature/webhook verifier, idempotent credit wallet top-up, and GST-disclaimer receipt generator (`src/lib/payments/service.ts`).
+  - Built concurrency-locked contact unlock (`src/lib/unlocks/service.ts`) with daily caps, scraping anomaly flags, WhatsApp/Call links, and 24-hour "Problem with this contact" automatic (`wrong_number` / consent withdrawn) and admin-reviewed reversals.
+  - Built DPDP consent ledger, data export, and account deletion/anonymization (`src/lib/privacy/dpdp.ts`), worker notification service stub (`src/lib/notifications/service.ts`), PII redacting logger + analytics funnel (`src/lib/observability/logger.ts`), and AI daily cost quotas (`src/lib/ai/quotas.ts`).
+  - Verified: `npm test` (18/18 passing across Phases 1–4).
+- **Incomplete / Upcoming:** Next.js API routes, i18n dictionaries, capability detector, 3D/motion modules, and Worker/Hirer/Admin UI shell (Phase 5).
