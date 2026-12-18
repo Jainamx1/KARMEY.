@@ -29,3 +29,12 @@
   - Added typed environment configuration (`src/lib/env.ts`) and Node 24 native TS test runner (`scripts/ts-alias-loader.mjs`).
   - Verified: `npm test` (2/2 passing), `npm run typecheck` (0 errors), `npx next build --webpack` (exit 0).
 - **Incomplete / Upcoming:** Database schema, Mumbai localities, AI/matching modules, APIs, and UI routes (Phases 2–6).
+
+### Phase 2 Report — Database Schema, Location Model & Core Domain
+- **Completed & Verified:**
+  - Authored `supabase/migrations/0001_initial_schema.sql` with PostgreSQL + PostGIS (`karmey_distance_km`), RLS policies, immutable `credit_transactions` ledger, `localities`, `trades`/`skills`, `worker_profiles`, `hirer_profiles`, `jobs`, `matches`, `contact_consents`, `contact_unlocks`, `payment_orders`, `engagements`, `reports`, `admin_actions`, `ai_usage_logs`, `analytics_events`, and `notification_logs`.
+  - Seeded 20 canonical Mumbai localities (EN/HI/MR + aliases), Electrician & Plumber taxonomy (`src/lib/domain/seed-data.ts`), and 5 realistic Mumbai seed workers + 2 sample jobs.
+  - Built unified location & distance module (`src/lib/location/geo.ts`) with Haversine + PostGIS SQL helper, multilingual/misspelling locality resolver, and null fallback for unmapped places.
+  - Built configurable availability staleness & schedule evaluator (`src/lib/domain/availability.ts`) and concurrency-locked repository store (`src/lib/db/store.ts`, `src/lib/db/supabase-client.ts`).
+  - Verified: `npm test` (8/8 passing across Phase 1 & Phase 2).
+- **Incomplete / Upcoming:** Live Supabase connection not exercised (local memory adapter verified); Speech/AI extraction & matching engine in Phase 3.
